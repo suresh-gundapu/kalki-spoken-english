@@ -1,20 +1,39 @@
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 
+export const metadata = {
+  title: 'Terms & Conditions',
+};
+
 export default function TermsPage() {
   return (
-    <>
+    <div className="min-h-screen bg-[#09090b] text-zinc-100">
       <Navbar />
-      <div className="container py-5 mt-5">
-        <h1>Terms and Conditions</h1>
-        <p>Welcome to IBC Spoken English!</p>
-        <p>These terms and conditions outline the rules and regulations for the use of IBC Spoken English's Website.</p>
-        <h3>1. License</h3>
-        <p>Unless otherwise stated, IBC Spoken English and/or its licensors own the intellectual property rights for all material on IBC Spoken English. All intellectual property rights are reserved.</p>
-        <h3>2. Purchases</h3>
-        <p>When you buy a digital product (PDF/Course) from us, you agree not to redistribute or resell the content. It is for your personal use only.</p>
-      </div>
+      <main className="max-w-4xl mx-auto px-4 sm:px-6 pt-32 pb-20">
+        <div className="luxury-card rounded-3xl p-8 sm:p-12 space-y-6 text-zinc-300 text-sm sm:text-base leading-relaxed">
+          <h1 className="text-3xl sm:text-4xl font-bold text-gold-gradient">
+            Terms &amp; Conditions
+          </h1>
+          <p>
+            Welcome to <strong>KAL-KI Spoken English</strong> (www.spokenenglishkalki.com). These
+            terms and conditions outline the rules and regulations for the use of our website and
+            learning resources.
+          </p>
+          <h2 className="text-xl font-bold text-white pt-2">1. Intellectual Property License</h2>
+          <p>
+            Unless otherwise stated, KAL-KI Spoken English and K. Sitaram own the intellectual
+            property rights for all course material, E-Books, and videos on this website. All
+            rights are reserved.
+          </p>
+          <h2 className="text-xl font-bold text-white pt-2">2. Digital Product Purchases</h2>
+          <p>
+            When you purchase a digital product (PDF E-Book, Video Course, or ZIP Study Kit) from
+            us, it is licensed strictly for your personal learning use. You agree not to
+            redistribute, copy, or resell the content.
+          </p>
+        </div>
+      </main>
       <Footer />
-    </>
+    </div>
   );
 }

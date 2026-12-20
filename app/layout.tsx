@@ -1,63 +1,96 @@
 import './globals.css';
 import type { Metadata } from 'next';
-import { Inter } from 'next/font/google';
-import { Poppins } from 'next/font/google';
-import BootstrapClient from '@/components/BootstrapClient';
+import { Poppins, Playfair_Display } from 'next/font/google';
 
-// 2. ఫాంట్‌ను కాన్ఫిగర్ చేయండి
 const poppins = Poppins({
   subsets: ['latin'],
   weight: ['300', '400', '500', '600', '700'],
+  variable: '--font-poppins',
 });
+
+const playfair = Playfair_Display({
+  subsets: ['latin'],
+  weight: ['600', '700', '800'],
+  variable: '--font-playfair',
+});
+
 export const metadata: Metadata = {
+  metadataBase: new URL('https://www.spokenenglishkalki.com'),
   title: {
-    default: "IBC Spoken English | Best Spoken English Institute",
-    template: "%s | IBC Spoken English"
+    default: 'KAL-KI Spoken English | Best Spoken English Institute in Kakinada & Online',
+    template: '%s | KAL-KI Spoken English',
   },
-  description: "Learn Spoken English fluently with IBC Institute. 25+ years experience. Online & Offline classes available. Download study materials.",
- // 👇 ఈ verification ముక్కను ఇక్కడ యాడ్ చెయ్యి
-  verification: {
-    google: "PAjHpWH5Wsim7zBer8PClUyPoxcOJeXfT2Tt3dc0N_I",
-  },
-  // 👆 ఇక్కడితో అయిపోయింది
-  keywords: ["Spoken English", "English Grammar", "IELTS Coaching", "Interview Skills", "Soft Skills", "Telugu to English", "SRTV Prasad"],
-  authors: [{ name: "K SRTV Prasad" }],
+  description:
+    'Master Spoken English, Business Communication, Interview Skills & Soft Skills with Sitaram at KAL-KI Spoken English, Jagannaickpur, Kakinada. Online & Offline classes + Premium Study Materials.',
+  keywords: [
+    'KAL-KI Spoken English',
+    'Spoken English Kakinada',
+    'Best Spoken English Institute in Kakinada',
+    'Jagannaickpur Spoken English',
+    'Online Spoken English Telugu',
+    'Online Spoken English Hindi',
+    'Interview Preparation',
+    'Business Communication',
+    'IELTS Coaching',
+    'Sitaram Spoken English',
+  ],
+  authors: [{ name: 'Sitaram' }],
   openGraph: {
-    title: "IBC Spoken English - Master English with Confidence",
-    description: "Join thousands of successful students. Book a demo class today.",
-    url: "https://www.ibcspokenenglish.com/", // నీ లైవ్ డొమైన్ పెట్టు
-    siteName: "IBC Spoken English",
+    title: 'KAL-KI Spoken English - Master English with Confidence',
+    description:
+      'Transform your English fluency with 25+ years of expert coaching by Sitaram. Online & Offline classes in Kakinada.',
+    url: 'https://www.spokenenglishkalki.com',
+    siteName: 'KAL-KI Spoken English',
     images: [
       {
-        url: "/about-home-image_old.jpg", // ఏదైనా మంచి ఇమేజ్ లింక్
+        url: '/sitaram-sir.jpg',
         width: 800,
-        height: 600,
+        height: 800,
+        alt: 'KAL-KI Spoken English - Sitaram',
       },
     ],
-    locale: "en_US",
-    type: "website",
+    locale: 'en_IN',
+    type: 'website',
   },
 };
+
 export default function RootLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'EducationalOrganization',
+    name: 'KAL-KI Spoken English',
+    url: 'https://www.spokenenglishkalki.com',
+    logo: 'https://www.spokenenglishkalki.com/kalki-logo.png',
+    telephone: '+91-9866742792',
+    email: 'spokenenglishkalki@gmail.com',
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: 'Jagannaickpur',
+      addressLocality: 'Kakinada',
+      addressRegion: 'Andhra Pradesh',
+      postalCode: '533002',
+      addressCountry: 'IN',
+    },
+    founder: {
+      '@type': 'Person',
+      name: 'Sitaram',
+    },
+  };
+
   return (
-    <html lang="en">
+    <html lang="en" className={`${poppins.variable} ${playfair.variable}`}>
       <head>
-        <link
-          href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
-          rel="stylesheet"
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
-      <body className={poppins.className} >
+      <body className={`${poppins.className} bg-[#09090b] text-zinc-100 antialiased`}>
         {children}
-        <BootstrapClient />
-        <script
-          src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"
-          defer
-        ></script>
       </body>
     </html>
   );

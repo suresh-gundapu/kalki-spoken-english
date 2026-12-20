@@ -5,8 +5,8 @@ export default function robots(): MetadataRoute.Robots {
     rules: {
       userAgent: '*',
       allow: '/',
-      disallow: '/admin/', // అడ్మిన్ పేజీ గూగుల్ లో రాకూడదు
+      disallow: '/admin/',
     },
-    sitemap: 'https://www.ibcspokenenglish.com/', // నీ డొమైన్ మార్చు
+    sitemap: 'https://www.spokenenglishkalki.com/sitemap.xml',
   };
 }
