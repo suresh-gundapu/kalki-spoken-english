@@ -32,32 +32,24 @@ export default function Navbar() {
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
         isScrolled
-          ? 'bg-[#09090b]/95 backdrop-blur-xl border-b border-[#d4af37]/20 py-2.5 shadow-2xl'
-          : 'bg-[#09090b]/80 backdrop-blur-md border-b border-white/5 py-3.5'
+          ? 'bg-[#09090b]/95 backdrop-blur-xl border-b border-[#d4af37]/25 py-2 shadow-2xl'
+          : 'bg-[#09090b]/85 backdrop-blur-md border-b border-white/5 py-2.5'
       }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between">
-          {/* Logo */}
-          <Link href="/" className="flex items-center gap-3 group">
-            <div className="relative h-14 w-14 sm:h-16 sm:w-16 flex-shrink-0">
-                <Image
-                src="/kalki-logo.png"
-                alt="KAL-KI Spoken English Logo"
-                fill
-                priority
-                className="object-contain transition-transform duration-300 group-hover:scale-105"
-              />
-            </div>
-            <div className="flex flex-col">
-              <span className="text-lg sm:text-xl font-bold tracking-widest text-gold-gradient leading-none">
-                KAL-KI
-              </span>
-              <span className="text-[10px] sm:text-xs tracking-[0.22em] text-zinc-400 uppercase mt-1">
-                Spoken English
-              </span>
-            </div>
-          </Link>
+          {/* Logo Only (Attractive & Clean) */}
+      <Link href="/" className="flex items-center group" aria-label="KAL-KI Spoken English Home">
+  <div className="relative h-10 w-40 sm:h-12 sm:w-48 flex-shrink-0">
+    <Image
+      src="/kalki-logo-horizontal.png"
+      alt="KAL-KI Spoken English"
+      fill
+      priority
+      className="object-contain object-left transition-transform duration-300 group-hover:scale-[1.03]"
+    />
+  </div>
+</Link>
 
           {/* Desktop Navigation */}
           <nav className="hidden lg:flex items-center gap-1">
@@ -108,7 +100,7 @@ export default function Navbar() {
 
         {/* Mobile Dropdown Menu */}
         {mobileMenuOpen && (
-          <div className="lg:hidden mt-4 pb-4 border-t border-white/10 pt-4 space-y-2 animate-fade-up">
+          <div className="lg:hidden mt-3 pb-4 border-t border-white/10 pt-4 space-y-2 animate-fade-up">
             {navLinks.map((item) => {
               const isActive = pathname === item.path;
               return (

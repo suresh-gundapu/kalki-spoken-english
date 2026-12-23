@@ -15,24 +15,16 @@ export default function Footer() {
     <footer className="bg-[#050507] border-t border-[#d4af37]/20 text-zinc-400 pt-16 pb-8">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-white/10">
-          {/* Column 1: Brand Info */}
+          {/* Column 1: Logo Only & Info */}
           <div className="space-y-4">
-            <Link href="/" className="flex items-center gap-3">
-              <div className="relative h-14 w-14 flex-shrink-0">
+            <Link href="/" className="inline-block group" aria-label="KAL-KI Spoken English Home">
+              <div className="relative h-20 w-20 flex-shrink-0">
                 <Image
                   src="/kalki-logo.png"
                   alt="KAL-KI Spoken English"
                   fill
-                  className="object-contain"
+                  className="object-contain transition-transform duration-300 group-hover:scale-105"
                 />
-              </div>
-              <div>
-                <div className="text-xl font-bold tracking-widest text-gold-gradient leading-none">
-                  KAL-KI
-                </div>
-                <div className="text-[11px] tracking-[0.2em] text-zinc-400 uppercase mt-1">
-                  Spoken English
-                </div>
               </div>
             </Link>
             <p className="text-sm leading-relaxed text-zinc-400">
@@ -82,11 +74,11 @@ export default function Footer() {
               Our Programs
             </h4>
             <ul className="space-y-3 text-sm mb-6">
-              <li>Spoken English (Telugu & Hindi Medium)</li>
+              <li>Spoken English (Telugu &amp; Hindi Medium)</li>
               <li>Business Communication</li>
-              <li>Interview & Soft Skills</li>
-              <li>IELTS & Corporate Training</li>
-              <li>Digital E-Books & Study Kits</li>
+              <li>Interview &amp; Soft Skills</li>
+              <li>IELTS &amp; Corporate Training</li>
+              <li>Digital E-Books &amp; Study Kits</li>
             </ul>
             <div className="flex flex-wrap gap-x-4 gap-y-2 text-xs text-zinc-500 pt-2 border-t border-white/5">
               <Link href="/privacy" className="hover:text-[#f3d98b]">
