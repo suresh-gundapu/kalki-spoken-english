@@ -2,6 +2,8 @@
 
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
+import VideoShowcase from '@/components/VideoShowcase';
+import EnglishLevelTest from '@/components/EnglishLevelTest';
 import Link from 'next/link';
 import Image from 'next/image';
 import {
@@ -406,7 +408,6 @@ export default function Home() {
 
       {/* === 1. LUXURY HERO SECTION === */}
       <section className="relative pt-28 pb-20 lg:pt-36 lg:pb-28 overflow-hidden">
-        {/* Background Gold Glow */}
         <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[700px] h-[450px] bg-[#d4af37]/12 blur-[130px] rounded-full pointer-events-none" />
         <div className="absolute bottom-0 right-0 w-[400px] h-[350px] bg-[#d4af37]/8 blur-[120px] rounded-full pointer-events-none" />
 
@@ -416,7 +417,7 @@ export default function Home() {
             <div className="lg:col-span-7 space-y-6 animate-fade-up">
               <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#d4af37]/10 border border-[#d4af37]/30 text-[#f3d98b] text-xs sm:text-sm font-medium">
                 <Sparkles className="w-4 h-4 text-[#d4af37]" />
-                <span>Offline in Kakinada & Online Across India (Telugu & Hindi)</span>
+                <span>Offline in Kakinada &amp; Online Across India (Telugu &amp; Hindi)</span>
               </div>
 
               <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight tracking-tight text-white">
@@ -432,7 +433,7 @@ export default function Home() {
               </p>
 
               {/* CTA Buttons */}
-              <div className="flex flex-wrap gap-4 pt-2">
+              <div className="flex flex-wrap gap-3.5 pt-2">
                 <Link
                   href="/contact"
                   className="btn-gold px-7 py-3.5 rounded-full text-sm sm:text-base inline-flex items-center gap-2 shadow-xl"
@@ -440,27 +441,25 @@ export default function Home() {
                   Book Free Demo Class <ArrowRight className="w-4 h-4" />
                 </Link>
 
+                <a
+                  href="#level-test"
+                  className="px-6 py-3.5 rounded-full text-sm sm:text-base font-semibold bg-white/5 border border-[#d4af37]/40 text-[#f3d98b] hover:bg-[#d4af37]/15 transition-all inline-flex items-center gap-2"
+                >
+                  <Sparkles className="w-4 h-4" /> Free English Test
+                </a>
+
                 <Link
                   href="/materials"
-                  className="px-7 py-3.5 rounded-full text-sm sm:text-base font-semibold bg-white/5 border border-[#d4af37]/40 text-[#f3d98b] hover:bg-[#d4af37]/15 transition-all inline-flex items-center gap-2"
+                  className="px-6 py-3.5 rounded-full text-sm sm:text-base font-semibold bg-white/5 border border-white/15 text-zinc-200 hover:border-[#d4af37]/40 hover:text-[#f3d98b] transition-all inline-flex items-center gap-2"
                 >
                   <Download className="w-4 h-4" /> Study Materials
                 </Link>
-
-                <a
-                  href="https://wa.me/919866742792?text=Hello%20Sitaram%20Sir%2C%20I%20want%20to%20book%20a%20Free%20Demo%20Class%20at%20KAL-KI%20Spoken%20English."
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="px-6 py-3.5 rounded-full text-sm sm:text-base font-semibold bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 hover:bg-emerald-500/25 transition-all inline-flex items-center gap-2"
-                >
-                  <MessageCircle className="w-4 h-4" /> WhatsApp
-                </a>
               </div>
 
               {/* Trust Strip */}
               <div className="flex flex-wrap items-center gap-6 pt-4 text-xs sm:text-sm text-zinc-400">
                 <span className="flex items-center gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-[#d4af37]" /> 1-on-1 & Small Batches
+                  <CheckCircle2 className="w-4 h-4 text-[#d4af37]" /> 1-on-1 &amp; Small Batches
                 </span>
                 <span className="flex items-center gap-2">
                   <CheckCircle2 className="w-4 h-4 text-[#d4af37]" /> Practical Conversation Focus
@@ -490,9 +489,9 @@ export default function Home() {
                     <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#d4af37] text-[#09090b] text-xs font-bold mb-2">
                       <Award className="w-3.5 h-3.5" /> 25+ Years Experience
                     </div>
-                    <h3 className="text-xl font-bold text-white">Sitaram</h3>
+                    <h3 className="text-xl font-bold text-white">K. Sitaram</h3>
                     <p className="text-xs sm:text-sm text-zinc-300">
-                      Founder & Lead Spoken English Trainer • Kakinada
+                      Founder &amp; Lead Spoken English Trainer • Kakinada
                     </p>
                   </div>
                 </div>
@@ -539,13 +538,13 @@ export default function Home() {
                   <div className="relative w-12 h-12 rounded-full overflow-hidden border border-[#d4af37]/50">
                     <Image
                       src="/sitaram-sir.jpg"
-                      alt="Sitaram"
+                      alt="K. Sitaram"
                       fill
                       className="object-cover object-top"
                     />
                   </div>
                   <div>
-                    <div className="font-bold text-white">Sitaram</div>
+                    <div className="font-bold text-white">K. Sitaram</div>
                     <div className="text-xs text-[#f3d98b]">Founder, KAL-KI Spoken English</div>
                   </div>
                 </div>
@@ -557,14 +556,14 @@ export default function Home() {
                 About KAL-KI Spoken English
               </span>
               <h2 className="text-3xl sm:text-4xl font-bold text-white leading-tight">
-                A New Standard in Spoken English & Communication Mastery
+                A New Standard in Spoken English &amp; Communication Mastery
               </h2>
               <p className="text-zinc-400 leading-relaxed">
-                With over 25+ years of dedicated teaching experience, <strong className="text-white">Sitaram</strong>{' '}
-                has trained thousands of students, job aspirants, employees, business owners, and
-                homemakers. Our scientific, interactive teaching method focuses on real-life
-                conversations, body language, voice tone, and eliminating the fear of public
-                speaking.
+                With over 25+ years of dedicated teaching experience,{' '}
+                <strong className="text-white">K. Sitaram</strong> has trained thousands of
+                students, job aspirants, employees, business owners, and homemakers. Our
+                scientific, interactive teaching method focuses on real-life conversations, body
+                language, voice tone, and eliminating the fear of public speaking.
               </p>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
@@ -597,8 +596,14 @@ export default function Home() {
         </div>
       </section>
 
-      {/* === 4. PREMIUM STUDY MATERIALS SECTION === */}
-      <section className="py-20 bg-[#0d0d11] border-y border-white/5">
+      {/* === 4. FEATURED DEMO VIDEOS (LOCAL MP4 + FUTURE YOUTUBE) === */}
+      <VideoShowcase />
+
+      {/* === 5. FREE 2-MIN ENGLISH LEVEL TEST === */}
+      <EnglishLevelTest />
+
+      {/* === 6. PREMIUM STUDY MATERIALS SECTION === */}
+      <section className="py-20 bg-[#09090b]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-2xl mx-auto mb-14">
             <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#d4af37]">
@@ -608,7 +613,7 @@ export default function Home() {
               Our Premium Study Materials
             </h2>
             <p className="text-zinc-400 text-sm sm:text-base">
-              Instant download E-Books, Video Guides & Interview Kits crafted by Sitaram.
+              Instant download E-Books, Video Guides &amp; Interview Kits crafted by Sitaram.
             </p>
           </div>
 
@@ -645,7 +650,7 @@ export default function Home() {
                       {product.price}
                     </span>
                     <span className="text-xs font-semibold px-4 py-1.5 rounded-full bg-[#d4af37]/15 text-[#f3d98b] border border-[#d4af37]/30 group-hover:bg-[#d4af37] group-hover:text-[#09090b] transition-colors">
-                      View & Buy
+                      View &amp; Buy
                     </span>
                   </div>
                 </div>
@@ -664,8 +669,8 @@ export default function Home() {
         </div>
       </section>
 
-      {/* === 5. SERVICES SECTION === */}
-      <section className="py-20">
+      {/* === 7. SERVICES SECTION === */}
+      <section className="py-20 bg-[#0d0d11] border-y border-white/5">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-2xl mx-auto mb-14">
             <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#d4af37]">
@@ -709,8 +714,8 @@ export default function Home() {
         </div>
       </section>
 
-      {/* === 6. STUDENT REVIEWS CAROUSEL (PURE REACT) === */}
-      <section className="py-20 bg-[#0d0d11] border-y border-white/5">
+      {/* === 8. STUDENT REVIEWS CAROUSEL === */}
+      <section className="py-20">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#d4af37]">
             Testimonials
@@ -768,8 +773,8 @@ export default function Home() {
         </div>
       </section>
 
-      {/* === 7. WHY CHOOSE KAL-KI === */}
-      <section className="py-20">
+      {/* === 9. WHY CHOOSE KAL-KI === */}
+      <section className="py-20 bg-[#0d0d11] border-t border-white/5">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-2xl mx-auto mb-14">
             <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#d4af37]">
@@ -813,7 +818,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* === 8. FINAL CTA BANNER === */}
+      {/* === 10. FINAL CTA BANNER === */}
       <section className="py-20 px-4">
         <div className="max-w-5xl mx-auto rounded-3xl p-10 sm:p-14 text-center relative overflow-hidden border border-[#d4af37]/40 bg-gradient-to-br from-[#1b170c] via-[#121217] to-[#09090b] shadow-2xl">
           <div className="absolute -top-24 -right-24 w-64 h-64 bg-[#d4af37]/20 blur-[90px] rounded-full pointer-events-none" />

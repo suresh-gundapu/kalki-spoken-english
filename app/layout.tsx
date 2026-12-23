@@ -1,7 +1,9 @@
 import './globals.css';
 import type { Metadata } from 'next';
 import { Poppins, Playfair_Display } from 'next/font/google';
-
+import FloatingWhatsApp from '@/components/FloatingWhatsApp';
+import ScrollProgress from '@/components/ScrollProgress';
+import AiTutorWidget from '@/components/AiTutorWidget';
 const poppins = Poppins({
   subsets: ['latin'],
   weight: ['300', '400', '500', '600', '700'],
@@ -21,7 +23,7 @@ export const metadata: Metadata = {
     template: '%s | KAL-KI Spoken English',
   },
   description:
-    'Master Spoken English, Business Communication, Interview Skills & Soft Skills with Sitaram at KAL-KI Spoken English, Jagannaickpur, Kakinada. Online & Offline classes + Premium Study Materials.',
+    'Master Spoken English, Business Communication, Interview Skills & Soft Skills with Sitaram at KAL-KI Spoken English, Jagannaickpur, Kakinada. 25+ years experience. Online & Offline classes + Premium Study Materials.',
   keywords: [
     'KAL-KI Spoken English',
     'Spoken English Kakinada',
@@ -34,7 +36,7 @@ export const metadata: Metadata = {
     'IELTS Coaching',
     'Sitaram Spoken English',
   ],
-  authors: [{ name: 'Sitaram' }],
+  authors: [{ name: 'K. Sitaram' }],
   openGraph: {
     title: 'KAL-KI Spoken English - Master English with Confidence',
     description:
@@ -77,7 +79,7 @@ export default function RootLayout({
     },
     founder: {
       '@type': 'Person',
-      name: 'Sitaram',
+      name: 'K. Sitaram',
     },
   };
 
@@ -89,9 +91,12 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
-      <body className={`${poppins.className} bg-[#09090b] text-zinc-100 antialiased`}>
-        {children}
-      </body>
+     <body className={`${poppins.className} bg-[#09090b] text-zinc-100 antialiased`}>
+  <ScrollProgress />
+  {children}
+  <AiTutorWidget />
+  <FloatingWhatsApp />
+</body>
     </html>
   );
 }
