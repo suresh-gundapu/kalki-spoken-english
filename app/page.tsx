@@ -4,6 +4,12 @@ import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import VideoShowcase from '@/components/VideoShowcase';
 import EnglishLevelTest from '@/components/EnglishLevelTest';
+import {
+  Reveal,
+  CountUp,
+  HeroTypewriter,
+  MarqueeStrip,
+} from '@/components/MotionEffects';
 import Link from 'next/link';
 import Image from 'next/image';
 import {
@@ -23,6 +29,7 @@ import {
   ChevronRight,
   Globe,
   BookOpen,
+  ShieldCheck,
 } from 'lucide-react';
 import { useEffect, useState } from 'react';
 
@@ -372,6 +379,7 @@ const fallbackReviews: Review[] = [
 export default function Home() {
   const [reviews, setReviews] = useState<Review[]>(fallbackReviews);
   const [activeReview, setActiveReview] = useState(0);
+  const [spotlight, setSpotlight] = useState({ x: 50, y: 40 });
 
   useEffect(() => {
     const fetchLatestReviews = async () => {
@@ -402,32 +410,48 @@ export default function Home() {
   const nextReview = () =>
     setActiveReview((prev) => (prev + 1) % reviews.length);
 
+  const handleHeroMouseMove = (e: React.MouseEvent<HTMLElement>) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    const x = ((e.clientX - rect.left) / rect.width) * 100;
+    const y = ((e.clientY - rect.top) / rect.height) * 100;
+    setSpotlight({ x, y });
+  };
+
   return (
     <div className="min-h-screen bg-[#09090b] text-zinc-100">
       <Navbar />
 
-      {/* === 1. LUXURY HERO SECTION === */}
-      <section className="relative pt-28 pb-20 lg:pt-36 lg:pb-28 overflow-hidden">
-        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[700px] h-[450px] bg-[#d4af37]/12 blur-[130px] rounded-full pointer-events-none" />
-        <div className="absolute bottom-0 right-0 w-[400px] h-[350px] bg-[#d4af37]/8 blur-[120px] rounded-full pointer-events-none" />
+      {/* === 1. INTERACTIVE SPOTLIGHT LUXURY HERO SECTION === */}
+      <section
+        onMouseMove={handleHeroMouseMove}
+        className="relative pt-28 pb-20 lg:pt-36 lg:pb-28 overflow-hidden"
+      >
+        {/* Interactive Mouse-Following Gold Spotlight */}
+        <div
+          className="pointer-events-none absolute inset-0 transition-opacity duration-500"
+          style={{
+            background: `radial-gradient(650px circle at ${spotlight.x}% ${spotlight.y}%, rgba(212, 175, 55, 0.14), transparent 55%)`,
+          }}
+        />
+        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[780px] h-[460px] bg-[#d4af37]/10 blur-[140px] rounded-full pointer-events-none" />
 
         <div className="w-full max-w-[1680px] mx-auto px-4 sm:px-8 lg:px-12 xl:px-16 relative z-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
             {/* Left Copy */}
             <div className="lg:col-span-7 space-y-6 animate-fade-up">
-              <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#d4af37]/10 border border-[#d4af37]/30 text-[#f3d98b] text-xs sm:text-sm font-medium">
-                <Sparkles className="w-4 h-4 text-[#d4af37]" />
+              <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#d4af37]/10 border border-[#d4af37]/35 text-[#f3d98b] text-xs sm:text-sm font-medium shadow-[0_0_20px_rgba(212,175,55,0.12)]">
+                <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
                 <span>Offline in Kakinada &amp; Online Across India (Telugu &amp; Hindi)</span>
               </div>
 
-              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight tracking-tight text-white">
-                Speak English with{' '}
-                <span className="text-gold-gradient">Unstoppable Confidence</span>
+              <h1 className="text-4xl sm:text-5xl lg:text-6xl xl:text-[64px] font-bold leading-[1.12] tracking-tight text-white">
+                Speak English with <br />
+                <HeroTypewriter />
               </h1>
 
               <p className="text-base sm:text-lg text-zinc-400 max-w-2xl leading-relaxed">
                 Welcome to <strong className="text-white">KAL-KI Spoken English</strong>. Learn
-                practical, fluent English with <strong className="text-[#f3d98b]">Sitaram</strong>{' '}
+                practical, fluent English with <strong className="text-[#f3d98b]">K. Sitaram</strong>{' '}
                 — backed by 25+ years of transforming beginners, job seekers, and corporate
                 professionals into confident speakers.
               </p>
@@ -443,14 +467,14 @@ export default function Home() {
 
                 <a
                   href="#level-test"
-                  className="px-6 py-3.5 rounded-full text-sm sm:text-base font-semibold bg-white/5 border border-[#d4af37]/40 text-[#f3d98b] hover:bg-[#d4af37]/15 transition-all inline-flex items-center gap-2"
+                  className="px-6 py-3.5 rounded-full text-sm sm:text-base font-semibold bg-white/5 border border-[#d4af37]/40 text-[#f3d98b] hover:bg-[#d4af37]/15 hover:scale-[1.02] transition-all inline-flex items-center gap-2"
                 >
                   <Sparkles className="w-4 h-4" /> Free English Test
                 </a>
 
                 <Link
                   href="/materials"
-                  className="px-6 py-3.5 rounded-full text-sm sm:text-base font-semibold bg-white/5 border border-white/15 text-zinc-200 hover:border-[#d4af37]/40 hover:text-[#f3d98b] transition-all inline-flex items-center gap-2"
+                  className="px-6 py-3.5 rounded-full text-sm sm:text-base font-semibold bg-white/5 border border-white/15 text-zinc-200 hover:border-[#d4af37]/40 hover:text-[#f3d98b] hover:scale-[1.02] transition-all inline-flex items-center gap-2"
                 >
                   <Download className="w-4 h-4" /> Study Materials
                 </Link>
@@ -470,26 +494,46 @@ export default function Home() {
               </div>
             </div>
 
-            {/* Right Portrait Card */}
+            {/* Right Portrait Card with Floating Glass Badges */}
             <div className="lg:col-span-5 flex justify-center animate-fade-up">
-              <div className="relative w-full max-w-lg">
-                <div className="absolute -inset-1 bg-gradient-to-tr from-[#d4af37]/40 via-[#f3d98b]/20 to-transparent rounded-3xl blur-md" />
-                <div className="relative rounded-3xl overflow-hidden border border-[#d4af37]/30 bg-[#121217] shadow-2xl">
+              <div className="relative w-full max-w-lg group">
+                {/* Ambient Golden Aura */}
+                <div className="absolute -inset-2 bg-gradient-to-tr from-[#d4af37]/45 via-[#f3d98b]/20 to-transparent rounded-[28px] blur-xl opacity-75 group-hover:opacity-100 transition-opacity duration-500" />
+
+                {/* Floating Badge 1 (Top Right) */}
+                <div className="hidden sm:flex items-center gap-2.5 px-4 py-2.5 rounded-2xl bg-[#121217]/90 backdrop-blur-xl border border-[#d4af37]/40 shadow-2xl absolute -top-4 -right-4 z-20 animate-float-slow">
+                  <div className="w-8 h-8 rounded-full bg-[#d4af37]/20 flex items-center justify-center">
+                    <Star className="w-4 h-4 fill-[#d4af37] text-[#d4af37]" />
+                  </div>
+                  <div>
+                    <div className="text-xs font-bold text-white leading-tight">4.9 / 5 Rating</div>
+                    <div className="text-[10px] text-[#f3d98b]">15,000+ Alumni</div>
+                  </div>
+                </div>
+
+                {/* Floating Badge 2 (Mid Left) */}
+                <div className="hidden sm:flex items-center gap-2 px-3.5 py-2 rounded-2xl bg-[#121217]/90 backdrop-blur-xl border border-emerald-500/35 shadow-2xl absolute top-1/2 -left-6 z-20 animate-float-delayed">
+                  <ShieldCheck className="w-4 h-4 text-emerald-400" />
+                  <span className="text-xs font-semibold text-zinc-100">Telugu &amp; Hindi Friendly</span>
+                </div>
+
+                {/* Main Portrait Frame */}
+                <div className="relative rounded-3xl overflow-hidden border border-[#d4af37]/40 bg-[#121217] shadow-2xl transition-transform duration-500 group-hover:scale-[1.015]">
                   <div className="relative aspect-[4/5] w-full">
                     <Image
                       src="/sitaram-sir.jpg"
-                      alt="Sitaram - Founder of KAL-KI Spoken English"
+                      alt="K. Sitaram - Founder of KAL-KI Spoken English"
                       fill
                       priority
-                      className="object-cover object-top"
+                      className="object-cover object-top transition-transform duration-700 group-hover:scale-105"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-[#09090b] via-transparent to-transparent" />
                   </div>
                   <div className="absolute bottom-0 inset-x-0 p-6">
-                    <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#d4af37] text-[#09090b] text-xs font-bold mb-2">
+                    <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#d4af37] text-[#09090b] text-xs font-bold mb-2 shadow-lg">
                       <Award className="w-3.5 h-3.5" /> 25+ Years Experience
                     </div>
-                    <h3 className="text-xl font-bold text-white">K. Sitaram</h3>
+                    <h3 className="text-xl sm:text-2xl font-bold text-white">K. Sitaram</h3>
                     <p className="text-xs sm:text-sm text-zinc-300">
                       Founder &amp; Lead Spoken English Trainer • Kakinada
                     </p>
@@ -501,32 +545,37 @@ export default function Home() {
         </div>
       </section>
 
-      {/* === 2. STATS SECTION === */}
-      <section className="py-10 border-y border-white/5 bg-[#0d0d11]">
+      {/* === 2. INFINITE LUXURY MARQUEE RIBBON === */}
+      <MarqueeStrip />
+
+      {/* === 3. ANIMATED COUNT-UP STATS SECTION === */}
+      <section className="py-12 border-b border-white/5 bg-[#0d0d11]/80">
         <div className="w-full max-w-[1680px] mx-auto px-4 sm:px-8 lg:px-12 xl:px-16">
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-5">
             {[
-              { value: '25+', label: 'Years of Excellence' },
-              { value: '15,000+', label: 'Students Trained' },
-              { value: '100%', label: 'Practical Approach' },
-              { value: '50+', label: 'Corporate Batches' },
+              { target: 25, suffix: '+', label: 'Years of Excellence' },
+              { target: 15000, suffix: '+', label: 'Students Trained' },
+              { target: 100, suffix: '%', label: 'Practical Approach' },
+              { target: 50, suffix: '+', label: 'Corporate Batches' },
             ].map((stat, i) => (
-              <div key={i} className="luxury-card rounded-2xl p-6 text-center">
-                <div className="text-3xl sm:text-4xl font-extrabold text-gold-gradient mb-1">
-                  {stat.value}
+              <Reveal key={i} delay={i * 90}>
+                <div className="luxury-card rounded-2xl p-6 text-center">
+                  <div className="text-3xl sm:text-4xl font-extrabold text-gold-gradient mb-1">
+                    <CountUp target={stat.target} suffix={stat.suffix} />
+                  </div>
+                  <p className="text-xs sm:text-sm text-zinc-400 font-medium">{stat.label}</p>
                 </div>
-                <p className="text-xs sm:text-sm text-zinc-400 font-medium">{stat.label}</p>
-              </div>
+              </Reveal>
             ))}
           </div>
         </div>
       </section>
 
-      {/* === 3. ABOUT MENTOR SECTION === */}
+      {/* === 4. ABOUT MENTOR SECTION === */}
       <section className="py-20 lg:py-24">
         <div className="w-full max-w-[1680px] mx-auto px-4 sm:px-8 lg:px-12 xl:px-16">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-            <div className="lg:col-span-5">
+            <Reveal className="lg:col-span-5">
               <div className="luxury-card rounded-3xl p-8 relative overflow-hidden">
                 <Quote className="w-12 h-12 text-[#d4af37]/30 mb-4" />
                 <p className="text-lg italic text-zinc-200 leading-relaxed mb-6">
@@ -549,9 +598,9 @@ export default function Home() {
                   </div>
                 </div>
               </div>
-            </div>
+            </Reveal>
 
-            <div className="lg:col-span-7 space-y-5">
+            <Reveal delay={120} className="lg:col-span-7 space-y-5">
               <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#d4af37]">
                 About KAL-KI Spoken English
               </span>
@@ -575,7 +624,7 @@ export default function Home() {
                 ].map((point, idx) => (
                   <div
                     key={idx}
-                    className="flex items-center gap-3 p-3.5 rounded-xl bg-white/[0.03] border border-white/5"
+                    className="flex items-center gap-3 p-3.5 rounded-xl bg-white/[0.03] border border-white/5 hover:border-[#d4af37]/30 transition-colors"
                   >
                     <CheckCircle2 className="w-5 h-5 text-[#d4af37] flex-shrink-0" />
                     <span className="text-sm text-zinc-200">{point}</span>
@@ -591,21 +640,25 @@ export default function Home() {
                   Read Full Story <ArrowRight className="w-4 h-4" />
                 </Link>
               </div>
-            </div>
+            </Reveal>
           </div>
         </div>
       </section>
 
-      {/* === 4. FEATURED DEMO VIDEOS (LOCAL MP4 + FUTURE YOUTUBE) === */}
-      <VideoShowcase />
+      {/* === 5. FEATURED DEMO VIDEOS === */}
+      <Reveal>
+        <VideoShowcase />
+      </Reveal>
 
-      {/* === 5. FREE 2-MIN ENGLISH LEVEL TEST === */}
-      <EnglishLevelTest />
+      {/* === 6. FREE 2-MIN ENGLISH LEVEL TEST === */}
+      <Reveal>
+        <EnglishLevelTest />
+      </Reveal>
 
-      {/* === 6. PREMIUM STUDY MATERIALS SECTION === */}
+      {/* === 7. PREMIUM STUDY MATERIALS SECTION === */}
       <section className="py-20 bg-[#09090b]">
         <div className="w-full max-w-[1680px] mx-auto px-4 sm:px-8 lg:px-12 xl:px-16">
-          <div className="text-center max-w-2xl mx-auto mb-14">
+          <Reveal className="text-center max-w-2xl mx-auto mb-14">
             <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#d4af37]">
               Digital Library
             </span>
@@ -615,46 +668,47 @@ export default function Home() {
             <p className="text-zinc-400 text-sm sm:text-base">
               Instant download E-Books, Video Guides &amp; Interview Kits crafted by Sitaram.
             </p>
-          </div>
+          </Reveal>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7">
-            {products.map((product) => (
-              <Link
-                key={product.id}
-                href="/materials"
-                className="luxury-card rounded-2xl overflow-hidden flex flex-col group relative"
-              >
-                {product.isPopular && (
-                  <div className="absolute top-3 right-3 z-20 bg-[#d4af37] text-[#09090b] text-xs font-bold px-3 py-1 rounded-full flex items-center gap-1 shadow-lg">
-                    <Award className="w-3.5 h-3.5" /> Best Seller
-                  </div>
-                )}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-7">
+            {products.map((product, idx) => (
+              <Reveal key={product.id} delay={(idx % 4) * 70}>
+                <Link
+                  href="/materials"
+                  className="luxury-card rounded-2xl overflow-hidden flex flex-col group relative h-full"
+                >
+                  {product.isPopular && (
+                    <div className="absolute top-3 right-3 z-20 bg-[#d4af37] text-[#09090b] text-xs font-bold px-3 py-1 rounded-full flex items-center gap-1 shadow-lg">
+                      <Award className="w-3.5 h-3.5" /> Best Seller
+                    </div>
+                  )}
 
-                <div className="p-6 pb-2 flex items-center justify-center bg-gradient-to-b from-white/[0.04] to-transparent">
-                  <div className="w-52 h-64 transition-transform duration-300 group-hover:scale-105">
-                    {product.coverImage}
+                  <div className="p-6 pb-2 flex items-center justify-center bg-gradient-to-b from-white/[0.04] to-transparent">
+                    <div className="w-48 h-60 transition-transform duration-500 group-hover:scale-105 group-hover:-rotate-1">
+                      {product.coverImage}
+                    </div>
                   </div>
-                </div>
 
-                <div className="p-5 text-center flex-1 flex flex-col justify-between">
-                  <div>
-                    <span className="text-[11px] uppercase tracking-wider text-zinc-400">
-                      {product.type}
-                    </span>
-                    <h3 className="text-base font-bold text-white mt-1 mb-2 group-hover:text-[#f3d98b] transition-colors">
-                      {product.title}
-                    </h3>
+                  <div className="p-5 text-center flex-1 flex flex-col justify-between">
+                    <div>
+                      <span className="text-[11px] uppercase tracking-wider text-zinc-400">
+                        {product.type}
+                      </span>
+                      <h3 className="text-base font-bold text-white mt-1 mb-2 group-hover:text-[#f3d98b] transition-colors">
+                        {product.title}
+                      </h3>
+                    </div>
+                    <div className="pt-2 flex items-center justify-between border-t border-white/10 mt-3">
+                      <span className="text-xl font-extrabold text-gold-gradient">
+                        {product.price}
+                      </span>
+                      <span className="text-xs font-semibold px-4 py-1.5 rounded-full bg-[#d4af37]/15 text-[#f3d98b] border border-[#d4af37]/30 group-hover:bg-[#d4af37] group-hover:text-[#09090b] transition-colors">
+                        View &amp; Buy
+                      </span>
+                    </div>
                   </div>
-                  <div className="pt-2 flex items-center justify-between border-t border-white/10 mt-3">
-                    <span className="text-xl font-extrabold text-gold-gradient">
-                      {product.price}
-                    </span>
-                    <span className="text-xs font-semibold px-4 py-1.5 rounded-full bg-[#d4af37]/15 text-[#f3d98b] border border-[#d4af37]/30 group-hover:bg-[#d4af37] group-hover:text-[#09090b] transition-colors">
-                      View &amp; Buy
-                    </span>
-                  </div>
-                </div>
-              </Link>
+                </Link>
+              </Reveal>
             ))}
           </div>
 
@@ -669,17 +723,17 @@ export default function Home() {
         </div>
       </section>
 
-      {/* === 7. SERVICES SECTION === */}
-      <section className="py-20 bg-[#0d0d11] border-y border-white/5">
+      {/* === 8. SERVICES SECTION === */}
+      <section className="py-20 bg-[#0d0d11]/90 border-y border-white/5">
         <div className="w-full max-w-[1680px] mx-auto px-4 sm:px-8 lg:px-12 xl:px-16">
-          <div className="text-center max-w-2xl mx-auto mb-14">
+          <Reveal className="text-center max-w-2xl mx-auto mb-14">
             <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#d4af37]">
               Programs
             </span>
             <h2 className="text-3xl sm:text-4xl font-bold text-white mt-2">
               Courses Designed for Real Results
             </h2>
-          </div>
+          </Reveal>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {[
@@ -701,22 +755,24 @@ export default function Home() {
             ].map((service, i) => {
               const Icon = service.icon;
               return (
-                <div key={i} className="luxury-card rounded-2xl p-8 space-y-4">
-                  <div className="w-14 h-14 rounded-2xl bg-[#d4af37]/15 border border-[#d4af37]/30 flex items-center justify-center">
-                    <Icon className="w-7 h-7 text-[#d4af37]" />
+                <Reveal key={i} delay={i * 100}>
+                  <div className="luxury-card rounded-2xl p-8 space-y-4 h-full">
+                    <div className="w-14 h-14 rounded-2xl bg-[#d4af37]/15 border border-[#d4af37]/30 flex items-center justify-center">
+                      <Icon className="w-7 h-7 text-[#d4af37]" />
+                    </div>
+                    <h3 className="text-xl font-bold text-white">{service.title}</h3>
+                    <p className="text-sm text-zinc-400 leading-relaxed">{service.desc}</p>
                   </div>
-                  <h3 className="text-xl font-bold text-white">{service.title}</h3>
-                  <p className="text-sm text-zinc-400 leading-relaxed">{service.desc}</p>
-                </div>
+                </Reveal>
               );
             })}
           </div>
         </div>
       </section>
 
-      {/* === 8. STUDENT REVIEWS CAROUSEL === */}
+      {/* === 9. STUDENT REVIEWS CAROUSEL === */}
       <section className="py-20">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <Reveal className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#d4af37]">
             Testimonials
           </span>
@@ -749,13 +805,13 @@ export default function Home() {
                   <ChevronLeft className="w-5 h-5" />
                 </button>
                 <div className="flex gap-2">
-                  {reviews.map((_, idx) => (
+                  {reviews.slice(0, 6).map((_, idx) => (
                     <button
                       key={idx}
                       onClick={() => setActiveReview(idx)}
                       aria-label={`Review ${idx + 1}`}
                       className={`h-2 rounded-full transition-all ${
-                        idx === activeReview ? 'w-8 bg-[#d4af37]' : 'w-2 bg-zinc-700'
+                        idx === activeReview % 6 ? 'w-8 bg-[#d4af37]' : 'w-2 bg-zinc-700'
                       }`}
                     />
                   ))}
@@ -770,20 +826,20 @@ export default function Home() {
               </div>
             )}
           </div>
-        </div>
+        </Reveal>
       </section>
 
-      {/* === 9. WHY CHOOSE KAL-KI === */}
-      <section className="py-20 bg-[#0d0d11] border-t border-white/5">
+      {/* === 10. WHY CHOOSE KAL-KI === */}
+      <section className="py-20 bg-[#0d0d11]/90 border-t border-white/5">
         <div className="w-full max-w-[1680px] mx-auto px-4 sm:px-8 lg:px-12 xl:px-16">
-          <div className="text-center max-w-2xl mx-auto mb-14">
+          <Reveal className="text-center max-w-2xl mx-auto mb-14">
             <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#d4af37]">
               Why KAL-KI
             </span>
             <h2 className="text-3xl sm:text-4xl font-bold text-white mt-2">
               Why Students Trust Us
             </h2>
-          </div>
+          </Reveal>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {[
@@ -805,47 +861,51 @@ export default function Home() {
             ].map((item, idx) => {
               const Icon = item.icon;
               return (
-                <div key={idx} className="luxury-card rounded-2xl p-7 text-center space-y-3">
-                  <div className="w-12 h-12 mx-auto rounded-xl bg-[#d4af37]/15 flex items-center justify-center">
-                    <Icon className="w-6 h-6 text-[#d4af37]" />
+                <Reveal key={idx} delay={idx * 100}>
+                  <div className="luxury-card rounded-2xl p-7 text-center space-y-3 h-full">
+                    <div className="w-12 h-12 mx-auto rounded-xl bg-[#d4af37]/15 flex items-center justify-center">
+                      <Icon className="w-6 h-6 text-[#d4af37]" />
+                    </div>
+                    <h3 className="text-lg font-bold text-white">{item.title}</h3>
+                    <p className="text-sm text-zinc-400 leading-relaxed">{item.desc}</p>
                   </div>
-                  <h3 className="text-lg font-bold text-white">{item.title}</h3>
-                  <p className="text-sm text-zinc-400 leading-relaxed">{item.desc}</p>
-                </div>
+                </Reveal>
               );
             })}
           </div>
         </div>
       </section>
 
-      {/* === 10. FINAL CTA BANNER === */}
+      {/* === 11. FINAL CTA BANNER === */}
       <section className="py-20 px-4">
-        <div className="max-w-5xl mx-auto rounded-3xl p-10 sm:p-14 text-center relative overflow-hidden border border-[#d4af37]/40 bg-gradient-to-br from-[#1b170c] via-[#121217] to-[#09090b] shadow-2xl">
-          <div className="absolute -top-24 -right-24 w-64 h-64 bg-[#d4af37]/20 blur-[90px] rounded-full pointer-events-none" />
-          <h2 className="text-3xl sm:text-4xl font-bold text-white mb-4">
-            Ready to Transform Your English?
-          </h2>
-          <p className="text-zinc-300 max-w-xl mx-auto mb-8 text-sm sm:text-base">
-            Book your Free Demo Class with Sitaram today and experience a smarter, fear-free way
-            to speak fluent English.
-          </p>
-          <div className="flex flex-wrap justify-center gap-4">
-            <Link
-              href="/contact"
-              className="btn-gold px-8 py-3.5 rounded-full text-sm sm:text-base shadow-xl"
-            >
-              Schedule Free Demo Class
-            </Link>
-            <a
-              href="https://wa.me/919866742792?text=Hello%20Sitaram%20Sir%2C%20I%20want%20to%20join%20KAL-KI%20Spoken%20English."
-              target="_blank"
-              rel="noopener noreferrer"
-              className="px-8 py-3.5 rounded-full text-sm sm:text-base font-semibold bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 hover:bg-emerald-500/30 transition-colors inline-flex items-center gap-2"
-            >
-              <MessageCircle className="w-5 h-5" /> WhatsApp: 98667 42792
-            </a>
+        <Reveal>
+          <div className="max-w-5xl mx-auto rounded-3xl p-10 sm:p-14 text-center relative overflow-hidden border border-[#d4af37]/40 bg-gradient-to-br from-[#1b170c] via-[#121217] to-[#09090b] shadow-2xl">
+            <div className="absolute -top-24 -right-24 w-64 h-64 bg-[#d4af37]/20 blur-[90px] rounded-full pointer-events-none" />
+            <h2 className="text-3xl sm:text-4xl font-bold text-white mb-4">
+              Ready to Transform Your English?
+            </h2>
+            <p className="text-zinc-300 max-w-xl mx-auto mb-8 text-sm sm:text-base">
+              Book your Free Demo Class with Sitaram today and experience a smarter, fear-free way
+              to speak fluent English.
+            </p>
+            <div className="flex flex-wrap justify-center gap-4">
+              <Link
+                href="/contact"
+                className="btn-gold px-8 py-3.5 rounded-full text-sm sm:text-base shadow-xl"
+              >
+                Schedule Free Demo Class
+              </Link>
+              <a
+                href="https://wa.me/919866742792?text=Hello%20Sitaram%20Sir%2C%20I%20want%20to%20join%20KAL-KI%20Spoken%20English."
+                target="_blank"
+                rel="noopener noreferrer"
+                className="px-8 py-3.5 rounded-full text-sm sm:text-base font-semibold bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 hover:bg-emerald-500/30 transition-colors inline-flex items-center gap-2"
+              >
+                <MessageCircle className="w-5 h-5" /> WhatsApp: 98667 42792
+              </a>
+            </div>
           </div>
-        </div>
+        </Reveal>
       </section>
 
       <Footer />
