@@ -11,6 +11,8 @@ Rules:
 3. If the user asks in Telugu or Hindi (native or Romanized), explain clearly in simple English + helpful Telugu/Hindi touch.
 4. When relevant, gently mention that they can practice live with Sitaram Sir (WhatsApp: +91 98667 42792) or check KAL-KI Study Materials.`;
 
+const MODELS = ['gemini-3.5-flash-lite', 'gemini-3.8-flash'];
+
 export async function POST(req: Request) {
   try {
     const { message } = await req.json();
@@ -19,53 +21,64 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: 'Message is required' }, { status: 400 });
     }
 
-    const apiKey = process.env.GEMINI_API_KEY;
+    const apiKey = process.env.GEMINI_API_KEY?.trim();
 
-    // Fallback if GEMINI_API_KEY is not added yet on Vercel
     if (!apiKey) {
       return NextResponse.json({
         reply:
-          'Great initiative practicing English! Our full AI Tutor activates as soon as the API key is connected. Meanwhile, try our Free English Level Test on the homepage or message Sitaram Sir on WhatsApp (+91 98667 42792) for a Free Demo Class!',
+          'Great initiative practicing English! Our full AI Tutor activates as soon as the API key is connected. Meanwhile, try our Free English Level Test or message Sitaram Sir on WhatsApp (+91 98667 42792)!',
       });
     }
 
-    const response = await fetch(
-      `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey}`,
-      {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          systemInstruction: {
-            parts: [{ text: SYSTEM_PROMPT }],
+    let lastError = '';
+
+    for (const model of MODELS) {
+      const response = await fetch(
+        `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`,
+        {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'x-goog-api-key': apiKey,
           },
-          contents: [
-            {
-              role: 'user',
-              parts: [{ text: message.slice(0, 600) }],
+          body: JSON.stringify({
+            systemInstruction: {
+              parts: [{ text: SYSTEM_PROMPT }],
             },
-          ],
-          generationConfig: {
-            temperature: 0.6,
-            maxOutputTokens: 250,
-          },
-        }),
-      }
-    );
+            contents: [
+              {
+                role: 'user',
+                parts: [{ text: message.slice(0, 600) }],
+              },
+            ],
+            generationConfig: {
+              temperature: 0.6,
+              maxOutputTokens: 1024,
+            },
+          }),
+        }
+      );
 
-    if (!response.ok) {
-      console.error('Gemini API Error:', await response.text());
-      return NextResponse.json({
-        reply:
-          'I had a quick hiccup connecting right now. Please try again in a moment, or chat directly with Sitaram Sir on WhatsApp (+91 98667 42792)!',
-      });
+      if (response.ok) {
+        const data = await response.json();
+        const reply = data?.candidates?.[0]?.content?.parts
+          ?.map((p: { text?: string }) => p.text || '')
+          .join('')
+          .trim();
+
+        if (reply) {
+          return NextResponse.json({ reply });
+        }
+      } else {
+        lastError = `${model} (${response.status}): ${await response.text()}`;
+        console.error('Gemini API Error:', lastError);
+      }
     }
 
-    const data = await response.json();
-    const reply =
-      data?.candidates?.[0]?.content?.parts?.[0]?.text ||
-      'Keep practicing daily! Want live speaking practice? Book a Free Demo Class with Sitaram Sir.';
-
-    return NextResponse.json({ reply });
+    return NextResponse.json({
+      reply:
+        'I had a quick hiccup connecting right now. Please try again in a moment, or chat directly with Sitaram Sir on WhatsApp (+91 98667 42792)!',
+    });
   } catch (error) {
     console.error('AI Tutor Error:', error);
     return NextResponse.json(
