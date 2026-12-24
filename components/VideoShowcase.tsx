@@ -12,7 +12,7 @@ export default function VideoShowcase() {
       id="videos"
       className="py-20 bg-[#09090b] border-t border-white/5 px-4 sm:px-6 lg:px-8"
     >
-      <div className="max-w-6xl mx-auto">
+      <div className="max-w-[1680px] mx-auto">
         {/* Section Heading */}
         <div className="text-center max-w-2xl mx-auto mb-14">
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#d4af37]/10 border border-[#d4af37]/30 text-[#f3d98b] text-xs font-semibold mb-3">

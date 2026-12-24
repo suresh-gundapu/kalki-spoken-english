@@ -36,7 +36,7 @@ export default function Navbar() {
           : 'bg-[#09090b]/85 backdrop-blur-md border-b border-white/5 py-2.5'
       }`}
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="w-full max-w-[1680px] mx-auto px-4 sm:px-8 lg:px-12 xl:px-16">
         <div className="flex items-center justify-between">
           {/* Logo Only (Attractive & Clean) */}
       <Link href="/" className="flex items-center group" aria-label="KAL-KI Spoken English Home">

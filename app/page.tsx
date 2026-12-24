@@ -411,7 +411,7 @@ export default function Home() {
         <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[700px] h-[450px] bg-[#d4af37]/12 blur-[130px] rounded-full pointer-events-none" />
         <div className="absolute bottom-0 right-0 w-[400px] h-[350px] bg-[#d4af37]/8 blur-[120px] rounded-full pointer-events-none" />
 
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div className="w-full max-w-[1680px] mx-auto px-4 sm:px-8 lg:px-12 xl:px-16 relative z-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
             {/* Left Copy */}
             <div className="lg:col-span-7 space-y-6 animate-fade-up">
@@ -472,7 +472,7 @@ export default function Home() {
 
             {/* Right Portrait Card */}
             <div className="lg:col-span-5 flex justify-center animate-fade-up">
-              <div className="relative w-full max-w-md">
+              <div className="relative w-full max-w-lg">
                 <div className="absolute -inset-1 bg-gradient-to-tr from-[#d4af37]/40 via-[#f3d98b]/20 to-transparent rounded-3xl blur-md" />
                 <div className="relative rounded-3xl overflow-hidden border border-[#d4af37]/30 bg-[#121217] shadow-2xl">
                   <div className="relative aspect-[4/5] w-full">
@@ -503,7 +503,7 @@ export default function Home() {
 
       {/* === 2. STATS SECTION === */}
       <section className="py-10 border-y border-white/5 bg-[#0d0d11]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="w-full max-w-[1680px] mx-auto px-4 sm:px-8 lg:px-12 xl:px-16">
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-5">
             {[
               { value: '25+', label: 'Years of Excellence' },
@@ -524,7 +524,7 @@ export default function Home() {
 
       {/* === 3. ABOUT MENTOR SECTION === */}
       <section className="py-20 lg:py-24">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="w-full max-w-[1680px] mx-auto px-4 sm:px-8 lg:px-12 xl:px-16">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
             <div className="lg:col-span-5">
               <div className="luxury-card rounded-3xl p-8 relative overflow-hidden">
@@ -604,7 +604,7 @@ export default function Home() {
 
       {/* === 6. PREMIUM STUDY MATERIALS SECTION === */}
       <section className="py-20 bg-[#09090b]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="w-full max-w-[1680px] mx-auto px-4 sm:px-8 lg:px-12 xl:px-16">
           <div className="text-center max-w-2xl mx-auto mb-14">
             <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#d4af37]">
               Digital Library
@@ -671,7 +671,7 @@ export default function Home() {
 
       {/* === 7. SERVICES SECTION === */}
       <section className="py-20 bg-[#0d0d11] border-y border-white/5">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="w-full max-w-[1680px] mx-auto px-4 sm:px-8 lg:px-12 xl:px-16">
           <div className="text-center max-w-2xl mx-auto mb-14">
             <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#d4af37]">
               Programs
@@ -775,7 +775,7 @@ export default function Home() {
 
       {/* === 9. WHY CHOOSE KAL-KI === */}
       <section className="py-20 bg-[#0d0d11] border-t border-white/5">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="w-full max-w-[1680px] mx-auto px-4 sm:px-8 lg:px-12 xl:px-16">
           <div className="text-center max-w-2xl mx-auto mb-14">
             <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#d4af37]">
               Why KAL-KI
