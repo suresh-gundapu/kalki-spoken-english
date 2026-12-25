@@ -10,9 +10,9 @@ export default function VideoShowcase() {
   return (
     <section
       id="videos"
-      className="py-20 bg-[#09090b] border-t border-white/5 px-4 sm:px-6 lg:px-8"
+      className="py-20 bg-[#09090b] border-t border-white/5 px-4 sm:px-8 lg:px-12 xl:px-16"
     >
-      <div className="max-w-[1680px] mx-auto">
+      <div className="w-full max-w-[1680px] mx-auto">
         {/* Section Heading */}
         <div className="text-center max-w-2xl mx-auto mb-14">
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#d4af37]/10 border border-[#d4af37]/30 text-[#f3d98b] text-xs font-semibold mb-3">
@@ -23,13 +23,13 @@ export default function VideoShowcase() {
             Featured <span className="text-gold-gradient">Demo Videos</span>
           </h2>
           <p className="text-zinc-400 text-sm sm:text-base mt-3">
-            Watch Sitaram Sir&apos;s presentation and experience the KAL-KI Spoken English
-            teaching approach firsthand.
+            Watch Sitaram Sir&apos;s demo sessions in English, Telugu, and Hindi to experience the
+            KAL-KI Spoken English teaching approach firsthand.
           </p>
         </div>
 
-        {/* 2-Column Balanced Video Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+        {/* 3-Column Balanced Video Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
           {showcaseVideos.map((video) => {
             const hasYoutube = Boolean(video.youtubeId && video.youtubeId.trim());
 
