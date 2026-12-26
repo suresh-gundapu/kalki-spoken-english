@@ -15,7 +15,7 @@ export default function TermsPage() {
             Terms &amp; Conditions
           </h1>
           <p>
-            Welcome to <strong>KAL-KI Spoken English</strong> (www.spokenenglishkalki.com). These
+            Welcome to <strong>KAL-KI Spoken English</strong> (www.spokenenglishkalki.in). These
             terms and conditions outline the rules and regulations for the use of our website and
             learning resources.
           </p>

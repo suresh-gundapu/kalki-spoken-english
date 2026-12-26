@@ -15,7 +15,7 @@ export default function PrivacyPage() {
           <p className="text-xs text-zinc-500">Last updated: December 20, 2026</p>
           <p>
             At <strong>KAL-KI Spoken English</strong>, accessible from{' '}
-            <strong>www.spokenenglishkalki.com</strong>, one of our main priorities is the privacy
+            <strong>www.spokenenglishkalki.in</strong>, one of our main priorities is the privacy
             of our visitors. This Privacy Policy document contains types of information collected
             and recorded by KAL-KI Spoken English and how we use it.
           </p>

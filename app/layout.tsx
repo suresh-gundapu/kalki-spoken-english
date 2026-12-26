@@ -17,7 +17,7 @@ const playfair = Playfair_Display({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://www.spokenenglishkalki.com'),
+  metadataBase: new URL('https://www.spokenenglishkalki.in'),
   title: {
     default: 'KAL-KI Spoken English | Best Spoken English Institute in Kakinada & Online',
     template: '%s | KAL-KI Spoken English',
@@ -41,7 +41,7 @@ export const metadata: Metadata = {
     title: 'KAL-KI Spoken English - Master English with Confidence',
     description:
       'Transform your English fluency with 25+ years of expert coaching by Sitaram. Online & Offline classes in Kakinada.',
-    url: 'https://www.spokenenglishkalki.com',
+    url: 'https://www.spokenenglishkalki.in',
     siteName: 'KAL-KI Spoken English',
     images: [
       {
@@ -65,8 +65,8 @@ export default function RootLayout({
     '@context': 'https://schema.org',
     '@type': 'EducationalOrganization',
     name: 'KAL-KI Spoken English',
-    url: 'https://www.spokenenglishkalki.com',
-    logo: 'https://www.spokenenglishkalki.com/kalki-logo.png',
+    url: 'https://www.spokenenglishkalki.in',
+    logo: 'https://www.spokenenglishkalki.in/kalki-logo.png',
     telephone: '+91-9866742792',
     email: 'spokenenglishkalki@gmail.com',
     address: {
