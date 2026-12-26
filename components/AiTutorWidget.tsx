@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useRef, useEffect } from 'react';
-import { Sparkles, X, Send, Bot, Loader2 } from 'lucide-react';
+import { X, Send, Bot, Loader2 } from 'lucide-react';
 
 interface ChatMessage {
   role: 'ai' | 'user';
@@ -81,14 +81,15 @@ export default function AiTutorWidget() {
         <button
           type="button"
           onClick={() => setOpen(true)}
-          aria-label="Open KAL-KI AI English Coach"
+          aria-label="Open KAL-KI Free AI English Coach"
           className="fixed bottom-24 right-5 z-50 group flex items-center gap-2.5"
         >
           <span className="hidden sm:inline-flex items-center px-3.5 py-2 rounded-full bg-[#121217]/95 border border-[#d4af37]/40 text-[#f3d98b] text-xs font-semibold shadow-xl opacity-0 group-hover:opacity-100 translate-x-2 group-hover:translate-x-0 transition-all duration-300 pointer-events-none">
-            Ask AI English Coach
+            Ask Free AI English Coach
           </span>
-          <span className="flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-br from-[#f3d98b] via-[#d4af37] to-[#b88a1e] text-[#09090b] shadow-[0_8px_28px_rgba(212,175,55,0.45)] transition-transform duration-300 group-hover:scale-110">
-            <Sparkles className="w-6 h-6" />
+          <span className="flex flex-col h-14 w-14 items-center justify-center rounded-full bg-gradient-to-br from-[#f3d98b] via-[#d4af37] to-[#b88a1e] text-[#09090b] shadow-[0_8px_28px_rgba(212,175,55,0.45)] transition-transform duration-300 group-hover:scale-110 leading-none">
+            <span className="text-[10px] font-extrabold uppercase tracking-wider">Free</span>
+            <span className="text-sm font-black tracking-tight mt-0.5">AI</span>
           </span>
         </button>
       )}

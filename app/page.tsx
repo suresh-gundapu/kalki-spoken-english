@@ -31,7 +31,7 @@ import {
   BookOpen,
   ShieldCheck,
 } from 'lucide-react';
-import { useEffect, useState } from 'react';
+import { Fragment, useEffect, useState } from 'react';
 
 // ========== 10 STUDY MATERIALS (KAL-KI BRANDING) ==========
 const products = [
@@ -670,55 +670,79 @@ export default function Home() {
             </p>
           </Reveal>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-7">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 xl:gap-7">
             {products.map((product, idx) => (
-              <Reveal key={product.id} delay={(idx % 4) * 70}>
-                <Link
-                  href="/materials"
-                  className="luxury-card rounded-2xl overflow-hidden flex flex-col group relative h-full"
-                >
-                  {product.isPopular && (
-                    <div className="absolute top-3 right-3 z-20 bg-[#d4af37] text-[#09090b] text-xs font-bold px-3 py-1 rounded-full flex items-center gap-1 shadow-lg">
-                      <Award className="w-3.5 h-3.5" /> Best Seller
-                    </div>
-                  )}
-
-                  <div className="p-6 pb-2 flex items-center justify-center bg-gradient-to-b from-white/[0.04] to-transparent">
-                    <div className="w-48 h-60 transition-transform duration-500 group-hover:scale-105 group-hover:-rotate-1">
-                      {product.coverImage}
-                    </div>
-                  </div>
-
-                  <div className="p-5 text-center flex-1 flex flex-col justify-between">
-                    <div>
-                      <span className="text-[11px] uppercase tracking-wider text-zinc-400">
-                        {product.type}
+              <Fragment key={product.id}>
+                {/* Placed squarely between the last two books on desktop (cols 2 & 3 of row 3) */}
+                {idx === products.length - 1 && (
+                  <Reveal
+                    delay={140}
+                    className="order-last lg:order-none sm:col-span-2 lg:col-span-2 h-full"
+                  >
+                    <Link
+                      href="/materials"
+                      className="luxury-card rounded-2xl p-8 sm:p-10 flex flex-col items-center justify-center text-center h-full relative overflow-hidden border border-[#d4af37]/40 bg-gradient-to-br from-[#1b170c] via-[#121217] to-[#09090b] hover:border-[#d4af37] hover:shadow-[0_0_35px_rgba(212,175,55,0.22)] transition-all group"
+                    >
+                      <div className="absolute -top-16 -right-16 w-48 h-48 bg-[#d4af37]/15 blur-[70px] rounded-full pointer-events-none" />
+                      <div className="w-14 h-14 rounded-2xl bg-[#d4af37]/15 border border-[#d4af37]/35 flex items-center justify-center mb-5 group-hover:scale-110 transition-transform">
+                        <BookOpen className="w-7 h-7 text-[#f3d98b]" />
+                      </div>
+                      <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#d4af37] mb-2">
+                        Complete Digital Library
                       </span>
-                      <h3 className="text-base font-bold text-white mt-1 mb-2 group-hover:text-[#f3d98b] transition-colors">
-                        {product.title}
+                      <h3 className="text-2xl sm:text-3xl font-bold text-white group-hover:text-[#f3d98b] transition-colors mb-3">
+                        Explore All 10 Study Materials
                       </h3>
-                    </div>
-                    <div className="pt-2 flex items-center justify-between border-t border-white/10 mt-3">
-                      <span className="text-xl font-extrabold text-gold-gradient">
-                        {product.price}
+                      <p className="text-sm text-zinc-400 max-w-md mb-6 leading-relaxed">
+                        Instant PDF downloads, grammar guides, interview kits &amp; video lessons crafted by K. Sitaram.
+                      </p>
+                      <span className="btn-gold px-7 py-3 rounded-full text-sm sm:text-base inline-flex items-center gap-2 shadow-xl">
+                        Explore All 10 Study Materials{' '}
+                        <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                       </span>
-                      <span className="text-xs font-semibold px-4 py-1.5 rounded-full bg-[#d4af37]/15 text-[#f3d98b] border border-[#d4af37]/30 group-hover:bg-[#d4af37] group-hover:text-[#09090b] transition-colors">
-                        View &amp; Buy
-                      </span>
-                    </div>
-                  </div>
-                </Link>
-              </Reveal>
-            ))}
-          </div>
+                    </Link>
+                  </Reveal>
+                )}
 
-          <div className="text-center mt-12">
-            <Link
-              href="/materials"
-              className="btn-gold px-8 py-3.5 rounded-full text-sm sm:text-base inline-flex items-center gap-2 shadow-xl"
-            >
-              Explore All 10 Study Materials <ArrowRight className="w-4 h-4" />
-            </Link>
+                <Reveal delay={(idx % 4) * 70} className="h-full">
+                  <Link
+                    href="/materials"
+                    className="luxury-card rounded-2xl overflow-hidden flex flex-col group relative h-full"
+                  >
+                    {product.isPopular && (
+                      <div className="absolute top-3 right-3 z-20 bg-[#d4af37] text-[#09090b] text-xs font-bold px-3 py-1 rounded-full flex items-center gap-1 shadow-lg">
+                        <Award className="w-3.5 h-3.5" /> Best Seller
+                      </div>
+                    )}
+
+                    <div className="p-6 pb-2 flex items-center justify-center bg-gradient-to-b from-white/[0.04] to-transparent">
+                      <div className="w-full max-w-[192px] aspect-[300/340] transition-transform duration-500 group-hover:scale-105 group-hover:-rotate-1">
+                        {product.coverImage}
+                      </div>
+                    </div>
+
+                    <div className="p-5 text-center flex-1 flex flex-col justify-between">
+                      <div>
+                        <span className="text-[11px] uppercase tracking-wider text-zinc-400">
+                          {product.type}
+                        </span>
+                        <h3 className="text-base font-bold text-white mt-1 mb-2 group-hover:text-[#f3d98b] transition-colors">
+                          {product.title}
+                        </h3>
+                      </div>
+                      <div className="pt-2 flex items-center justify-between border-t border-white/10 mt-3">
+                        <span className="text-xl font-extrabold text-gold-gradient">
+                          {product.price}
+                        </span>
+                        <span className="text-xs font-semibold px-4 py-1.5 rounded-full bg-[#d4af37]/15 text-[#f3d98b] border border-[#d4af37]/30 group-hover:bg-[#d4af37] group-hover:text-[#09090b] transition-colors">
+                          View &amp; Buy
+                        </span>
+                      </div>
+                    </div>
+                  </Link>
+                </Reveal>
+              </Fragment>
+            ))}
           </div>
         </div>
       </section>
